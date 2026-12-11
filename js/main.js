@@ -169,6 +169,82 @@
     });
   }
 
+  /* ---------- Capa: luz, nome que acende e ondas de voz ---------- */
+  const hero = $('.hero');
+  const nome = $('.hero__nome');
+  const mouse = { x: -9999, y: -9999, on: false, forca: 0 };
+  if (hero && fine) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const t = nome.getBoundingClientRect();
+      mouse.x = x; mouse.y = y; mouse.on = true;
+      hero.style.setProperty('--mx', x + 'px');
+      hero.style.setProperty('--my', y + 'px');
+      hero.style.setProperty('--hx', (e.clientX - t.left) + 'px');
+      hero.style.setProperty('--hy', (e.clientY - t.top) + 'px');
+      if (!reduce) {
+        hero.style.setProperty('--px', ((x / r.width) - .5) * 2);
+        hero.style.setProperty('--py', ((y / r.height) - .5) * 2);
+      }
+      hero.classList.add('ativo');
+    });
+    hero.addEventListener('pointerleave', () => {
+      mouse.on = false;
+      hero.classList.remove('ativo');
+      hero.style.setProperty('--px', 0);
+      hero.style.setProperty('--py', 0);
+    });
+  }
+
+  const canvas = $('.hero__ondas');
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 0, H = 0, visivel = true;
+    // cada linha é uma "voz": cor, amplitude, frequência, velocidade e altura
+    const linhas = [
+      { cor: '244,238,230', a: .30, amp: 22, f: .010, v: .0011, y: .90, w: 1.1, fase: 0 },
+      { cor: '211,31,41', a: .55, amp: 34, f: .007, v: -.0008, y: .92, w: 1.4, fase: 1.7 },
+      { cor: '201,166,110', a: .35, amp: 16, f: .016, v: .0016, y: .88, w: .9, fase: 3.1 },
+      { cor: '244,238,230', a: .14, amp: 40, f: .005, v: .0006, y: .94, w: .8, fase: 4.4 },
+      { cor: '211,31,41', a: .25, amp: 12, f: .022, v: -.0019, y: .86, w: .7, fase: 5.2 },
+    ];
+    const medir = () => {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const gauss = (x, c, s) => Math.exp(-((x - c) * (x - c)) / (2 * s * s));
+    const quadro = (t) => {
+      if (!visivel) { requestAnimationFrame(quadro); return; }
+      ctx.clearRect(0, 0, W, H);
+      mouse.forca += ((mouse.on ? 1 : 0) - mouse.forca) * .06;
+      // "fala": uma sílaba que viaja pela tela, para as ondas respirarem mesmo sem mouse
+      const fala = (t * .12) % (W + 600) - 300;
+      for (const l of linhas) {
+        ctx.beginPath();
+        for (let x = 0; x <= W; x += 3) {
+          const borda = Math.pow(Math.min(1, x / (W * .7)), 2) * Math.min(1, (W - x) / (W * .08));
+          let env = .22 + .55 * gauss(x, fala, 240) * (.6 + .4 * Math.sin(t * .004));
+          env += 2.4 * mouse.forca * gauss(x, mouse.x, 150);
+          const yBase = H * l.y + (mouse.forca * gauss(x, mouse.x, 260) * (mouse.y - H * l.y) * .18);
+          const onda = Math.sin(x * l.f + t * l.v * 6 + l.fase) * (.65 + .35 * Math.sin(x * l.f * .31 + t * .0009 + l.fase));
+          const y = yBase + onda * l.amp * env * borda;
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${l.cor},${l.a})`;
+        ctx.lineWidth = l.w;
+        ctx.stroke();
+      }
+      if (!reduce) requestAnimationFrame(quadro);
+    };
+    medir();
+    window.addEventListener('resize', medir);
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }).observe(hero);
+    requestAnimationFrame(quadro);
+  }
+
   /* ---------- Depoimentos ---------- */
   const quotes = $$('.quote');
   const dotsBox = $('.q-dots');
