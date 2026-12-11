@@ -201,7 +201,7 @@
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let W = 0, H = 0, visivel = true;
+    let W = 0, H = 0, visivel = true, inicio = 0;
     // cada linha é uma "voz": cor, amplitude, frequência, velocidade e altura
     const linhas = [
       { cor: '244,238,230', a: .30, amp: 22, f: .010, v: .0011, y: .90, w: 1.1, fase: 0 },
@@ -214,6 +214,9 @@
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const tx = $('.hero__texto');
+      const empilhado = innerWidth <= 900;
+      inicio = (!empilhado && tx) ? tx.getBoundingClientRect().right - hero.getBoundingClientRect().left - 40 : 0;
     };
     const gauss = (x, c, s) => Math.exp(-((x - c) * (x - c)) / (2 * s * s));
     const quadro = (t) => {
@@ -225,7 +228,7 @@
       for (const l of linhas) {
         ctx.beginPath();
         for (let x = 0; x <= W; x += 3) {
-          const borda = Math.pow(Math.min(1, x / (W * .7)), 2) * Math.min(1, (W - x) / (W * .08));
+          const borda = Math.pow(Math.max(0, Math.min(1, (x - inicio) / Math.max(1, (W - inicio) * .35))), 1.6) * Math.min(1, (W - x) / (W * .08));
           let env = .22 + .55 * gauss(x, fala, 240) * (.6 + .4 * Math.sin(t * .004));
           env += 2.4 * mouse.forca * gauss(x, mouse.x, 150);
           const yBase = H * l.y + (mouse.forca * gauss(x, mouse.x, 260) * (mouse.y - H * l.y) * .18);
@@ -233,7 +236,11 @@
           const y = yBase + onda * l.amp * env * borda;
           x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(${l.cor},${l.a})`;
+        // a linha surge depois do texto: transparente à esquerda, visível perto da foto
+        const fade = ctx.createLinearGradient(inicio, 0, inicio + Math.max(180, (W - inicio) * .3), 0);
+        fade.addColorStop(0, `rgba(${l.cor},0)`);
+        fade.addColorStop(1, `rgba(${l.cor},${l.a})`);
+        ctx.strokeStyle = fade;
         ctx.lineWidth = l.w;
         ctx.stroke();
       }
