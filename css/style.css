@@ -342,20 +342,29 @@ p + p { margin-top: 0; }
 .stats p { font-size: 14px; line-height: 1.45; margin-top: 10px; color: #4A423C; }
 
 /* ---------- Pilares ---------- */
-.pillars { padding: 18vh var(--pad); position: relative; }
-.pillars__head { margin-bottom: 7vh; }
+.pillars {
+  padding: clamp(80px, 12vh, 140px) var(--pad); position: relative;
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 110px);
+  align-items: start; max-width: calc(1320px + var(--pad) * 2); margin: 0 auto;
+}
+.pillars__head { position: sticky; top: 120px; }
+.pillars__head .h2 { font-size: clamp(38px, 3.7vw, 60px); margin-top: 18px; }
 .pillars__list { border-top: 1px solid var(--preto); }
 .pillar {
-  display: grid; grid-template-columns: 90px 1fr minmax(240px, 380px); align-items: center; gap: 24px;
-  padding: 2.4vw 0; border-bottom: 1px solid var(--linha); cursor: default;
+  display: grid; grid-template-columns: 40px minmax(150px, 220px) 1fr; align-items: center; gap: 20px;
+  padding: 22px 0; border-bottom: 1px solid var(--linha); cursor: default;
 }
 .pillar__n { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--vermelho); }
 .pillar__w {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(52px, 8.2vw, 136px); line-height: .92; letter-spacing: -.03em;
-  transition: transform .7s var(--ease), color .4s, font-style .4s;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 2.9vw, 46px); line-height: 1; letter-spacing: -.02em;
+  transition: transform .6s var(--ease), color .4s;
 }
-.pillar__d { font-size: 16px; color: #3B3430; }
-.pillar:hover .pillar__w { transform: translateX(2.4vw); color: var(--vermelho); font-style: italic; }
+.pillar__d { font-size: 15.5px; line-height: 1.5; color: #3B3430; }
+.pillar:hover .pillar__w { transform: translateX(8px); color: var(--vermelho); font-style: italic; }
+@media (max-width: 1100px) {
+  .pillars { grid-template-columns: 1fr; gap: 40px; max-width: 860px; }
+  .pillars__head { position: static; }
+}
 
 /* ---------- Ofertas (Mentorias / Palestras / Empresas) ---------- */
 .offer {
@@ -541,8 +550,8 @@ p + p { margin-top: 0; }
   .vertical { display: none; }
   .about__media { padding-right: 14%; }
 
-  .pillar { grid-template-columns: 50px 1fr; padding: 22px 0; }
-  .pillar__d { grid-column: 2; margin-top: -8px; }
+  .pillar { grid-template-columns: 40px 1fr; gap: 6px 16px; padding: 18px 0; }
+  .pillar__d { grid-column: 2; font-size: 15px; }
 
   .steps { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
