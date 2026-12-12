@@ -344,22 +344,22 @@ p + p { margin-top: 0; }
 /* ---------- Pilares ---------- */
 .pillars {
   padding: clamp(80px, 12vh, 140px) var(--pad); position: relative;
-  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(40px, 6vw, 110px);
-  align-items: start; max-width: calc(1320px + var(--pad) * 2); margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(48px, 6vw, 130px);
+  align-items: start; max-width: calc(1560px + var(--pad) * 2); margin: 0 auto;
 }
 .pillars__head { position: sticky; top: 120px; }
-.pillars__head .h2 { font-size: clamp(38px, 3.7vw, 60px); margin-top: 18px; }
+.pillars__head .h2 { font-size: clamp(42px, 4.3vw, 82px); margin-top: 18px; }
 .pillars__list { border-top: 1px solid var(--preto); }
 .pillar {
-  display: grid; grid-template-columns: 40px minmax(150px, 220px) 1fr; align-items: center; gap: 20px;
-  padding: 22px 0; border-bottom: 1px solid var(--linha); cursor: default;
+  display: grid; grid-template-columns: 48px minmax(200px, 340px) 1fr; align-items: center; gap: 24px;
+  padding: clamp(22px, 1.9vw, 36px) 0; border-bottom: 1px solid var(--linha); cursor: default;
 }
-.pillar__n { font-size: 12px; font-weight: 700; letter-spacing: .2em; color: var(--vermelho); }
+.pillar__n { font-size: clamp(12px, .7vw, 14px); font-weight: 700; letter-spacing: .2em; color: var(--vermelho); }
 .pillar__w {
-  font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 2.9vw, 46px); line-height: 1; letter-spacing: -.02em;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 3.8vw, 76px); line-height: 1; letter-spacing: -.02em;
   transition: transform .6s var(--ease), color .4s;
 }
-.pillar__d { font-size: 15.5px; line-height: 1.5; color: #3B3430; }
+.pillar__d { font-size: clamp(15.5px, .95vw, 19px); line-height: 1.5; color: #3B3430; }
 .pillar:hover .pillar__w { transform: translateX(8px); color: var(--vermelho); font-style: italic; }
 @media (max-width: 1100px) {
   .pillars { grid-template-columns: 1fr; gap: 40px; max-width: 860px; }
