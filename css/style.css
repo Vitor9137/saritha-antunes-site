@@ -325,8 +325,8 @@ p + p { margin-top: 0; }
 /* ---------- Sobre ---------- */
 .about {
   background: var(--papel);
-  display: grid; grid-template-columns: 1fr 1.05fr; gap: 7vw; align-items: center;
-  padding: 16vh var(--pad);
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: min(7vw, 130px); align-items: center;
+  padding: 16vh max(var(--pad), calc((100% - 1500px) / 2));
 }
 .about__media { position: relative; padding-right: 9%; padding-bottom: 12%; }
 .frame { aspect-ratio: 4 / 5.2; overflow: hidden; }
@@ -370,8 +370,8 @@ p + p { margin-top: 0; }
 /* ---------- Ofertas (Mentorias / Palestras / Empresas) ---------- */
 .offer {
   position: relative; overflow: hidden;
-  display: grid; grid-template-columns: 1fr 1.1fr; gap: 7vw; align-items: center;
-  padding: 18vh var(--pad);
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: min(7vw, 130px); align-items: center;
+  padding: 18vh max(var(--pad), calc((100% - 1500px) / 2));
 }
 .offer__roman {
   position: absolute; top: 4vh; right: var(--pad); pointer-events: none;
