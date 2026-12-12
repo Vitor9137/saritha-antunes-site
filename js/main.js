@@ -37,6 +37,8 @@
   };
   burger.addEventListener('click', () => toggleMenu(!document.body.classList.contains('menu-open')));
   $$('.menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  $('.menu__fechar').addEventListener('click', () => toggleMenu(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 
   /* ---------- Manifesto: palavras acendem com a rolagem ---------- */
   const manifesto = $('.manifesto__text');
@@ -104,8 +106,10 @@
   const ed = $('.editorial');
   const track = $('.editorial__track');
   let edDist = 0;
+  const edMobile = matchMedia('(max-width: 900px)');
   const sizeEditorial = () => {
     if (!ed) return;
+    if (edMobile.matches) { edDist = 0; ed.style.height = ''; track.style.transform = ''; return; }
     edDist = Math.max(0, track.scrollWidth - innerWidth);
     ed.style.height = (edDist + innerHeight) + 'px';
   };
@@ -146,7 +150,7 @@
       });
     }
 
-    if (ed) {
+    if (ed && !edMobile.matches) {
       const r = ed.getBoundingClientRect();
       const p = clamp(-r.top / (ed.offsetHeight - vh || 1), 0, 1);
       track.style.transform = `translate3d(${(-p * edDist).toFixed(1)}px, 0, 0)`;
