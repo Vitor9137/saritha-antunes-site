@@ -187,8 +187,9 @@ p + p { margin-top: 0; }
 .hero {
   --mx: 70%; --my: 40%; --hx: -999px; --hy: -999px; --px: 0; --py: 0;
   --tw: min(620px, 48vw);
-  --fr: 2vw;
-  --fw: min(800px, calc(90svh * .948), calc(100vw - max(0px, (100vw - 1280px) / 2) - var(--pad) - var(--tw) - var(--fr) + 70px));
+  --cw: 1600px;
+  --fr: max(2vw, calc((100vw - var(--cw)) / 2 + var(--pad) - 40px));
+  --fw: min(800px, calc(90svh * .948), calc(100vw - max(0px, (100vw - var(--cw)) / 2) - var(--pad) - var(--tw) - var(--fr) + 70px));
   position: relative; overflow: hidden; isolation: isolate;
   background: var(--noite); color: var(--marfim);
   min-height: 100vh; min-height: 100svh;
@@ -197,8 +198,8 @@ p + p { margin-top: 0; }
 .hero__glow {
   position: absolute; inset: 0; z-index: -3; pointer-events: none;
   background:
-    radial-gradient(55% 70% at 76% 58%, rgba(181, 18, 27, .42), transparent 70%),
-    radial-gradient(36% 46% at 80% 36%, rgba(201, 166, 110, .12), transparent 70%);
+    radial-gradient(55% 70% at calc(100% - var(--fr) - var(--fw) * .5) 58%, rgba(181, 18, 27, .42), transparent 70%),
+    radial-gradient(36% 46% at calc(100% - var(--fr) - var(--fw) * .4) 36%, rgba(201, 166, 110, .12), transparent 70%);
 }
 .hero__luz {
   position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0; transition: opacity .6s ease;
@@ -208,7 +209,7 @@ p + p { margin-top: 0; }
 .hero__ondas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 .hero__anel {
-  position: absolute; z-index: -2; right: -8%; top: 6%; width: min(64vw, 800px); aspect-ratio: 1; border-radius: 50%;
+  position: absolute; z-index: -2; right: calc(var(--fr) + var(--fw) * .5 - min(32vw, 400px) - 6vw); top: 6%; width: min(64vw, 800px); aspect-ratio: 1; border-radius: 50%;
   border: 1px solid rgba(201, 166, 110, .2); pointer-events: none;
   transform: translate3d(calc(var(--px) * 26px), calc(var(--py) * 18px), 0); transition: transform 1.1s cubic-bezier(.2, .7, .2, 1);
 }
@@ -230,7 +231,7 @@ p + p { margin-top: 0; }
 }
 
 .hero__wrap {
-  position: static; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--pad);
+  position: static; width: 100%; max-width: var(--cw); margin: 0 auto; padding: 0 var(--pad);
   display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 24px;
 }
 .hero__texto { padding: clamp(110px, min(14vw, 19vh), 180px) 0 clamp(56px, min(8vw, 10vh), 110px); min-width: 0; }
