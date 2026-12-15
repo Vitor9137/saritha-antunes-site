@@ -173,20 +173,16 @@
     });
   }
 
-  /* ---------- Capa: luz, nome que acende e ondas de voz ---------- */
+  /* ---------- Capa: luz e ondas de voz ---------- */
   const hero = $('.hero');
-  const nome = $('.hero__nome');
   const mouse = { x: -9999, y: -9999, on: false, forca: 0 };
   if (hero && fine) {
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
-      const t = nome.getBoundingClientRect();
       mouse.x = x; mouse.y = y; mouse.on = true;
       hero.style.setProperty('--mx', x + 'px');
       hero.style.setProperty('--my', y + 'px');
-      hero.style.setProperty('--hx', (e.clientX - t.left) + 'px');
-      hero.style.setProperty('--hy', (e.clientY - t.top) + 'px');
       if (!reduce) {
         hero.style.setProperty('--px', ((x / r.width) - .5) * 2);
         hero.style.setProperty('--py', ((y / r.height) - .5) * 2);
@@ -208,11 +204,11 @@
     let W = 0, H = 0, visivel = true, inicio = 0;
     // cada linha é uma "voz": cor, amplitude, frequência, velocidade e altura
     const linhas = [
-      { cor: '244,238,230', a: .30, amp: 22, f: .010, v: .0011, y: .90, w: 1.1, fase: 0 },
-      { cor: '211,31,41', a: .55, amp: 34, f: .007, v: -.0008, y: .92, w: 1.4, fase: 1.7 },
-      { cor: '201,166,110', a: .35, amp: 16, f: .016, v: .0016, y: .88, w: .9, fase: 3.1 },
-      { cor: '244,238,230', a: .14, amp: 40, f: .005, v: .0006, y: .94, w: .8, fase: 4.4 },
-      { cor: '211,31,41', a: .25, amp: 12, f: .022, v: -.0019, y: .86, w: .7, fase: 5.2 },
+      { cor: '246,237,230', a: .30, amp: 22, f: .010, v: .0011, y: .90, w: 1.1, fase: 0 },
+      { cor: '195,118,88', a: .60, amp: 34, f: .007, v: -.0008, y: .92, w: 1.4, fase: 1.7 },
+      { cor: '225,192,175', a: .38, amp: 16, f: .016, v: .0016, y: .88, w: .9, fase: 3.1 },
+      { cor: '246,237,230', a: .14, amp: 40, f: .005, v: .0006, y: .94, w: .8, fase: 4.4 },
+      { cor: '195,118,88', a: .30, amp: 12, f: .022, v: -.0019, y: .86, w: .7, fase: 5.2 },
     ];
     const medir = () => {
       W = canvas.clientWidth; H = canvas.clientHeight;
@@ -256,25 +252,4 @@
     requestAnimationFrame(quadro);
   }
 
-  /* ---------- Depoimentos ---------- */
-  const quotes = $$('.quote');
-  const dotsBox = $('.q-dots');
-  let qi = 0;
-  let qTimer;
-  const showQuote = (i) => {
-    qi = (i + quotes.length) % quotes.length;
-    quotes.forEach((q, k) => q.classList.toggle('is-active', k === qi));
-    $$('button', dotsBox).forEach((d, k) => d.classList.toggle('is-active', k === qi));
-  };
-  quotes.forEach((_, k) => {
-    const b = document.createElement('button');
-    b.setAttribute('aria-label', `Depoimento ${k + 1}`);
-    b.addEventListener('click', () => { showQuote(k); restart(); });
-    dotsBox.appendChild(b);
-  });
-  const restart = () => { clearInterval(qTimer); if (!reduce) qTimer = setInterval(() => showQuote(qi + 1), 7000); };
-  $('.q-prev').addEventListener('click', () => { showQuote(qi - 1); restart(); });
-  $('.q-next').addEventListener('click', () => { showQuote(qi + 1); restart(); });
-  showQuote(0);
-  restart();
 })();
