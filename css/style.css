@@ -93,7 +93,7 @@ ul, ol { list-style: none; }
 .h2 {
   font-weight: 300;
   font-size: clamp(40px, 5vw, 84px); line-height: 1.04; letter-spacing: -.035em;
-  margin: 22px 0 28px;
+  margin: 22px 0 28px; text-wrap: balance;
 }
 .h2 em { color: var(--terracota-escura); }
 .lead { font-size: clamp(17.5px, 1.35vw, 21px); line-height: 1.6; font-weight: 400; margin-bottom: 18px; }
@@ -453,29 +453,67 @@ ul, ol { list-style: none; }
 /* ---------- Depoimentos ---------- */
 .results { background: var(--branco); padding: 18vh var(--pad); text-align: center; }
 .results .eyebrow { justify-content: center; }
-.depos {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px);
-  max-width: 1280px; margin: 7vh auto 0; text-align: left;
+/* entrevista de revista: uma aluna por vez, abas com as três */
+.entrevista { max-width: 1240px; margin: 6vh auto 0; text-align: left; }
+.entrevista__abas { display: none; }
+.js .entrevista__abas {
+  display: flex; justify-content: center; gap: clamp(12px, 3vw, 44px);
+  border-bottom: 1px solid var(--linha); margin-bottom: clamp(44px, 7vh, 80px);
 }
-.depo {
-  display: flex; flex-direction: column; margin: 0;
-  background: var(--creme); border-radius: 22px; padding: clamp(18px, 1.6vw, 26px);
+.entrevista__aba {
+  position: relative; display: flex; align-items: center; gap: 12px; padding: 0 6px 18px;
+  font-size: 15px; font-weight: 400; color: var(--texto-suave); transition: color .3s;
 }
-.depo__foto { width: 100%; height: auto; aspect-ratio: 1 / .92; object-fit: cover; object-position: 50% 30%; border-radius: 14px; }
-.depo:nth-child(2) .depo__foto { object-position: 50% 40%; }
-.depo:nth-child(3) .depo__foto { object-position: 50% 36%; }
-.depo blockquote { position: relative; margin-top: 26px; padding-top: 30px; }
-.depo blockquote::before {
-  content: "“"; position: absolute; left: -2px; top: -18px;
-  font-size: 64px; font-weight: 300; line-height: 1; color: var(--terracota);
+.entrevista__aba img {
+  width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 28%;
+  filter: grayscale(1); opacity: .65; transition: filter .4s, opacity .4s, box-shadow .4s;
 }
-.depo blockquote p { font-size: 15.5px; line-height: 1.7; font-weight: 300; color: var(--texto-suave); }
-.depo blockquote strong { font-weight: 600; color: var(--cafe); }
-.depo figcaption {
-  margin-top: auto; padding-top: 22px; position: relative;
-  font-size: 19px; font-weight: 400; letter-spacing: -.02em; color: var(--cafe);
+.entrevista__aba::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--terracota-escura);
+  transform: scaleX(0); transition: transform .5s var(--ease);
 }
-.depo figcaption::before { content: ""; display: block; height: 1px; background: var(--linha); margin: 26px 0 18px; }
+.entrevista__aba:hover, .entrevista__aba.is-ativa { color: var(--cafe); }
+.entrevista__aba:hover img, .entrevista__aba.is-ativa img { filter: none; opacity: 1; }
+.entrevista__aba.is-ativa img { box-shadow: 0 0 0 2px var(--branco), 0 0 0 3px var(--terracota); }
+.entrevista__aba.is-ativa::after { transform: scaleX(1); }
+
+.entrevista__palco { display: grid; gap: 90px; }
+.js .entrevista__palco .materia { grid-area: 1 / 1; }
+.js .materia:not(.is-ativa) { visibility: hidden; }
+.materia {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 110px); align-items: center;
+}
+/* foto em arco, com um contorno rosé deslocado atrás */
+.materia__foto { position: relative; isolation: isolate; margin: 0 0 0 14px; max-width: 460px; }
+.materia__foto::before {
+  content: ""; position: absolute; inset: 14px 14px -14px -14px; z-index: -1;
+  border: 1px solid var(--rose); border-radius: 999px 999px 22px 22px;
+}
+.materia__foto img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%;
+  border-radius: 999px 999px 22px 22px;
+}
+#dep-marcela .materia__foto img, #dep-barbara .materia__foto img { object-position: 50% 40%; }
+.materia__n { font-size: 12px; font-weight: 600; letter-spacing: .22em; color: var(--terracota-escura); }
+.materia__manchete {
+  font-weight: 300; font-size: clamp(30px, 3.3vw, 54px); line-height: 1.1; letter-spacing: -.035em;
+  margin: 16px 0 28px; text-wrap: balance;
+}
+.materia__manchete em { color: var(--terracota-escura); }
+.materia blockquote p { max-width: 580px; font-size: 16.5px; line-height: 1.75; font-weight: 300; color: var(--texto-suave); }
+.materia__nome {
+  display: flex; align-items: center; gap: 14px; margin-top: 30px;
+  font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+}
+.materia__nome::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+/* ao trocar de aluna: a foto aparece e o texto sobe em sequência, em menos de 1 s */
+.js .materia.is-ativa .materia__foto img { animation: materiaFoto .9s var(--ease) both; }
+.js .materia.is-ativa .materia__texto > * { animation: materiaTexto .7s var(--ease) both; }
+.js .materia.is-ativa .materia__texto > :nth-child(2) { animation-delay: .06s; }
+.js .materia.is-ativa .materia__texto > :nth-child(3) { animation-delay: .12s; }
+.js .materia.is-ativa .materia__texto > :nth-child(4) { animation-delay: .18s; }
+@keyframes materiaFoto { from { opacity: 0; transform: scale(1.04); } }
+@keyframes materiaTexto { from { opacity: 0; transform: translateY(18px); } }
 
 /* ---------- CTA final ---------- */
 .cta { background: var(--cafe); color: var(--creme); text-align: center; padding: 20vh var(--pad) 16vh; position: relative; overflow: hidden; }
@@ -536,8 +574,6 @@ ul, ol { list-style: none; }
   .nav__links { display: none; }
   .burger { display: block; }
   .nav__cta { margin-left: auto; }
-  .depos { grid-template-columns: 1fr 1fr; }
-  .depo:last-child { grid-column: 1 / -1; max-width: calc(50% - 14px); justify-self: center; }
 }
 
 @media (max-width: 900px) {
@@ -571,8 +607,11 @@ ul, ol { list-style: none; }
 
   .steps { grid-template-columns: 1fr; }
 
-  .depos { grid-template-columns: 1fr; max-width: 520px; }
-  .depo:last-child { grid-column: auto; max-width: none; }
+  .materia { grid-template-columns: 1fr; gap: 36px; align-items: start; }
+  .materia__foto { max-width: 250px; }
+  .js .entrevista__abas { gap: 8px; justify-content: space-between; }
+  .entrevista__aba { flex: 1; flex-direction: column; gap: 8px; padding-bottom: 14px; font-size: 12.5px; line-height: 1.3; text-align: center; }
+  .entrevista__aba img { width: 52px; height: 52px; }
 
   .footer__top { flex-direction: column; align-items: flex-start; }
 }

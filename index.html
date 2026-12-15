@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body>
 
@@ -231,9 +231,9 @@
             <p>Clareza.<br>Autoridade.<br><em>Influência.</em></p>
           </div>
           <figure class="ed"><img src="img/marfim-sorriso.jpg" alt="Saritha Antunes de blazer marfim, sorrindo"><figcaption><span>i.</span> Presença é o que fica quando você termina de falar.</figcaption></figure>
-          <figure class="ed"><img src="img/preto-perfil.jpg" alt="Saritha Antunes de preto, de perfil"><figcaption><span>ii.</span> Autoridade se constrói em cada frase.</figcaption></figure>
+          <figure class="ed"><img src="img/bege-tablet.jpg" alt="Saritha Antunes de blazer bege com um tablet"><figcaption><span>ii.</span> Autoridade se constrói em cada frase.</figcaption></figure>
           <figure class="ed"><img src="img/blazer-marfim-close.jpg" alt="Saritha Antunes de blazer marfim"><figcaption><span>iii.</span> Método antes de improviso.</figcaption></figure>
-          <figure class="ed"><img src="img/preto-cadeira-pernas.jpg" alt="Saritha Antunes de vestido preto"><figcaption><span>iv.</span> Sua voz é seu poder.</figcaption></figure>
+          <figure class="ed"><img src="img/branco-sentada.jpg" alt="Saritha Antunes de terno branco, sentada"><figcaption><span>iv.</span> Sua voz é seu poder.</figcaption></figure>
           <div class="editorial__end"><a class="btn btn--light" data-wa>Vamos conversar?</a></div>
         </div>
       </div>
@@ -244,22 +244,48 @@
       <span class="eyebrow" data-reveal>Nº 08 · Depoimentos</span>
       <h2 class="h2" data-reveal>Quem passou por aqui<br><em>fala por si.</em></h2>
 
-      <div class="depos">
-        <figure class="depo" data-reveal>
-          <img class="depo__foto" src="img/dep-daniele.jpg" alt="Daniele Senhori" width="533" height="800" loading="lazy">
-          <blockquote><p>A Saritha tem uma visão de negócios muito apurada e uma capacidade incrível de nos fazer enxergar além do óbvio. Seu acompanhamento foi fundamental para transformar uma ideia em um projeto real, <strong>que hoje já está gerando faturamento!</strong> Ela nos provoca a pensar de forma mais estratégica, ampliar nossa visão e, principalmente, tirar os planos do papel!</p></blockquote>
-          <figcaption>Daniele Senhori</figcaption>
-        </figure>
-        <figure class="depo" data-reveal>
-          <img class="depo__foto" src="img/dep-marcela.jpg" alt="Marcela Cruz" width="700" height="680" loading="lazy">
-          <blockquote><p>O trabalho da Saritha me ajudou a falar com mais clareza, segurança e a valorizar o que tenho a contribuir. Sou Gerente de relacionamento e percebi a diferença na forma de apresentar minhas ideias e <strong>me posicionar no trabalho</strong>. Durante esse processo, <strong>fui promovida!</strong> A <strong>oratória</strong> passou a ser uma ferramenta importante para o meu crescimento profissional.</p></blockquote>
-          <figcaption>Marcela Cruz</figcaption>
-        </figure>
-        <figure class="depo" data-reveal>
-          <img class="depo__foto" src="img/dep-barbara.jpg" alt="Bárbara Leite" width="700" height="684" loading="lazy">
-          <blockquote><p>A Saritha me ajudou a perceber que, como psicóloga e empresária, eu estava deixando dinheiro na mesa sem perceber: meu conhecimento poderia alcançar e ajudar muito mais pessoas, <strong>além de gerar mais faturamento</strong>. Ao desenvolver minha <strong>oratória e comunicação, fortalecer meu posicionamento</strong> e estruturar um planejamento com metas e ações, passei a enxergar novas possibilidades para o meu negócio e a crescer com mais direção.</p></blockquote>
-          <figcaption>Bárbara Leite</figcaption>
-        </figure>
+      <div class="entrevista" data-reveal>
+        <div class="entrevista__abas" role="tablist" aria-label="Escolha um depoimento">
+          <button class="entrevista__aba is-ativa" role="tab" id="aba-daniele" aria-controls="dep-daniele" aria-selected="true">
+            <img src="img/dep-daniele.jpg" alt="" width="800" height="1200" loading="lazy"><span>Daniele Senhori</span>
+          </button>
+          <button class="entrevista__aba" role="tab" id="aba-marcela" aria-controls="dep-marcela" aria-selected="false" tabindex="-1">
+            <img src="img/dep-marcela.jpg" alt="" width="1179" height="1145" loading="lazy"><span>Marcela Cruz</span>
+          </button>
+          <button class="entrevista__aba" role="tab" id="aba-barbara" aria-controls="dep-barbara" aria-selected="false" tabindex="-1">
+            <img src="img/dep-barbara.jpg" alt="" width="1179" height="1152" loading="lazy"><span>Bárbara Leite</span>
+          </button>
+        </div>
+
+        <div class="entrevista__palco">
+          <article class="materia is-ativa" id="dep-daniele" role="tabpanel" aria-labelledby="aba-daniele">
+            <figure class="materia__foto"><img src="img/dep-daniele.jpg" alt="Daniele Senhori" width="800" height="1200" loading="lazy"></figure>
+            <div class="materia__texto">
+              <span class="materia__n">01 / 03</span>
+              <p class="materia__manchete">“Um projeto real, que hoje já está <em>gerando faturamento!</em>”</p>
+              <blockquote><p>A Saritha tem uma visão de negócios muito apurada e uma capacidade incrível de nos fazer enxergar além do óbvio. Seu acompanhamento foi fundamental para transformar uma ideia em um projeto real, que hoje já está gerando faturamento! Ela nos provoca a pensar de forma mais estratégica, ampliar nossa visão e, principalmente, tirar os planos do papel!</p></blockquote>
+              <p class="materia__nome">Daniele Senhori</p>
+            </div>
+          </article>
+          <article class="materia" id="dep-marcela" role="tabpanel" aria-labelledby="aba-marcela">
+            <figure class="materia__foto"><img src="img/dep-marcela.jpg" alt="Marcela Cruz" width="1179" height="1145" loading="lazy"></figure>
+            <div class="materia__texto">
+              <span class="materia__n">02 / 03</span>
+              <p class="materia__manchete">“Durante esse processo, <em>fui promovida!</em>”</p>
+              <blockquote><p>O trabalho da Saritha me ajudou a falar com mais clareza, segurança e a valorizar o que tenho a contribuir. Sou Gerente de relacionamento e percebi a diferença na forma de apresentar minhas ideias e me posicionar no trabalho. Durante esse processo, fui promovida! A oratória passou a ser uma ferramenta importante para o meu crescimento profissional.</p></blockquote>
+              <p class="materia__nome">Marcela Cruz</p>
+            </div>
+          </article>
+          <article class="materia" id="dep-barbara" role="tabpanel" aria-labelledby="aba-barbara">
+            <figure class="materia__foto"><img src="img/dep-barbara.jpg" alt="Bárbara Leite" width="1179" height="1152" loading="lazy"></figure>
+            <div class="materia__texto">
+              <span class="materia__n">03 / 03</span>
+              <p class="materia__manchete">“Eu estava deixando <em>dinheiro na mesa</em> sem perceber.”</p>
+              <blockquote><p>A Saritha me ajudou a perceber que, como psicóloga e empresária, eu estava deixando dinheiro na mesa sem perceber: meu conhecimento poderia alcançar e ajudar muito mais pessoas, além de gerar mais faturamento. Ao desenvolver minha oratória e comunicação, fortalecer meu posicionamento e estruturar um planejamento com metas e ações, passei a enxergar novas possibilidades para o meu negócio e a crescer com mais direção.</p></blockquote>
+              <p class="materia__nome">Bárbara Leite</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -299,6 +325,6 @@
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.3-1.8-.9-.9.8a4 4 0 0 1-2.2-2.2l.8-.9-.9-1.8L9.5 9"/></svg>
   </a>
 
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

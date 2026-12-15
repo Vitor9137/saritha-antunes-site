@@ -5,6 +5,7 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
+  document.documentElement.classList.add('js');
 
   /* ---------- WhatsApp ---------- */
   const WA_NUMBER = '553194585744';
@@ -252,4 +253,24 @@
     requestAnimationFrame(quadro);
   }
 
+  /* ---------- Depoimentos: abas da entrevista ---------- */
+  const abas = $$('.entrevista__aba');
+  const materias = $$('.materia');
+  const ativar = (i, foco) => {
+    abas.forEach((a, k) => {
+      const on = k === i;
+      a.classList.toggle('is-ativa', on);
+      a.setAttribute('aria-selected', on);
+      a.tabIndex = on ? 0 : -1;
+      materias[k].classList.toggle('is-ativa', on);
+    });
+    if (foco) abas[i].focus();
+  };
+  abas.forEach((a, i) => {
+    a.addEventListener('click', () => ativar(i));
+    a.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); ativar((i + d + abas.length) % abas.length, true); }
+    });
+  });
 })();
