@@ -269,11 +269,12 @@ ul, ol { list-style: none; }
 .hero__foto {
   position: absolute; z-index: 0; right: var(--fr); bottom: 0; margin: 0;
   width: var(--fw); height: auto; aspect-ratio: 1178 / 1242;
+  /* a sombra fica aqui e não na imagem: a máscara da imagem cortava a sombra no topo e fazia uma listra */
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45));
 }
 .hero__texto { position: relative; z-index: 1; width: var(--tw); max-width: 100%; }
 .hero__foto img {
   width: 100%; height: 100%; object-fit: contain; object-position: bottom;
-  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .45));
   -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
   transform: translate3d(calc(var(--px) * -16px), calc(var(--py) * -10px), 0);
   transition: transform .9s cubic-bezier(.2, .7, .2, 1);
