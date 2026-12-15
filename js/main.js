@@ -28,6 +28,29 @@
   setTimeout(finishLoad, 4000); // segurança caso alguma imagem demore
 
 
+  /* ---------- Faixa de palavras ---------- */
+  // A animação anda metade da faixa. Repetimos as palavras até uma metade cobrir a tela
+  // (vale para qualquer largura) e ajustamos a duração para a velocidade ficar constante.
+  const faixa = $('.marquee__track');
+  if (faixa) {
+    const base = [...faixa.children].slice(0, faixa.children.length / 2).map(n => n.cloneNode(true));
+    let larguraTela = 0;
+    const montarFaixa = () => {
+      if (innerWidth === larguraTela) return;
+      larguraTela = innerWidth;
+      faixa.replaceChildren(...base.map(n => n.cloneNode(true)));
+      const grupo = faixa.scrollWidth;
+      const vezes = Math.max(1, Math.ceil(innerWidth / grupo));
+      const metade = [];
+      for (let r = 0; r < vezes; r++) base.forEach(n => metade.push(n.cloneNode(true)));
+      faixa.replaceChildren(...metade, ...metade.map(n => n.cloneNode(true)));
+      faixa.style.animationDuration = (grupo * vezes / 40).toFixed(1) + 's'; // 40 px por segundo
+    };
+    montarFaixa();
+    document.fonts.ready.then(() => { larguraTela = 0; montarFaixa(); });
+    window.addEventListener('resize', montarFaixa);
+  }
+
   /* ---------- Menu mobile ---------- */
   const burger = $('.burger');
   const menu = $('.menu');

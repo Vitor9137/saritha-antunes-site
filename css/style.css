@@ -297,7 +297,10 @@ ul, ol { list-style: none; }
 
 /* ---------- Faixa ---------- */
 .marquee { background: var(--rose); color: var(--cafe); overflow: hidden; padding: 22px 0; }
-.marquee__track { display: flex; align-items: center; gap: 36px; width: max-content; animation: marquee 34s linear infinite; }
+/* sem gap: cada item leva a própria margem, para as duas metades terem exatamente a mesma largura */
+.marquee__track { display: flex; align-items: center; width: max-content; animation: marquee 34s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee span, .marquee i { flex: 0 0 auto; margin-right: 36px; }
 .marquee span { font-weight: 200; letter-spacing: -.03em; font-size: clamp(30px, 3.4vw, 50px); line-height: 1; }
 .marquee i { width: 8px; height: 8px; border-radius: 50%; background: var(--terracota-escura); }
 @keyframes marquee { to { transform: translateX(-50%); } }
